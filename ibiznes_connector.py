@@ -137,7 +137,7 @@ def _validate_url(url: str) -> None:
         raise ValueError(
             f"Host '{host}' nie jest serwerem MySQL iBiznes. "
             "Sprawdź `IBIZNES_DB_URL` w Railway → Variables — powinien wskazywać "
-            "na bazę iBiznes (np. `db.firmatec.pl:3306`), a nie na github.com "
+            "na bazę iBiznes (np. `db2.firmatec.pl:3306`), a nie na github.com "
             "ani inną stronę WWW."
         )
 
@@ -183,7 +183,7 @@ def _parse_url(url: str) -> dict:
 def _relaxed_ssl_context() -> ssl.SSLContext:
     """Kontekst TLS akceptujący STARE serwery MySQL.
 
-    Serwer iBiznes (db.firmatec.pl) oferuje starszy TLS/słabsze szyfry, które
+    Serwer iBiznes (db2.firmatec.pl) oferuje starszy TLS/słabsze szyfry, które
     nowy OpenSSL 3 (np. na Railway) domyślnie odrzuca → "SSLV3_ALERT_HANDSHAKE_
     FAILURE". Rozluźniamy: bez weryfikacji certyfikatu, minimalna wersja TLSv1,
     obniżony poziom bezpieczeństwa szyfrów. To łączność wewnętrzna do ERP —
